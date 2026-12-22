@@ -1,15 +1,24 @@
 ---
 name: codeai-qualiver
-description: Reglas de código del equipo Qualiver para aplicaciones sobre Postgres (Neon o Supabase). Usar al crear o cambiar tablas, columnas, migraciones o consultas; al trabajar con ramas de Neon (production, staging); al abrir un pull request; o cuando haya duda sobre cómo nombrar algo en la base de datos o cómo se revisa y publica un cambio.
+description: Desarrollo Qualiver, refactorización, pruebas automatizadas, carga de imágenes o PDF, Postgres, migraciones, ramas, commits y revisión previa al envío.
 ---
 
 # codeAI_qualiver · cómo escribimos código en Qualiver
 
+**Estándar de entornos.** Producción conserva los datos oficiales. Las pruebas y migraciones de ensayo se realizan en una base independiente de producción, con conexión, credenciales y permisos separados y solo datos sintéticos. Una tabla de prueba en producción no cumple el estándar. Para hojas de cálculo usa otro archivo y una conexión de prueba. Comprueba el identificador real de destino y los permisos antes de escribir. Si faltan o coinciden, detén la escritura y solicita el entorno correcto. Desarrollo puede tener una tercera base. No copies datos reales para crearla.
+
+**Comprobación de destino antes de escribir.** Revisa nombres de base, rama, esquema, tabla y hoja. Marcadores como `_dev`, `_test`, `_staging`, `_copy`, `_copia`, `_old`, `_backup` o `_tmp` requieren verificar el identificador real y el entorno previsto. Son indicios, no permisos. No deduzcas el entorno por `_d`, `_t` o `_all`. Si el destino no figura en la documentación o contradice la tarea, detén la escritura y pide aclaración. Para pruebas usa únicamente el destino de pruebas registrado. Nunca cambies automáticamente a producción ni borres copias.
+
 Complementa a la skill `qualiver-proyecto` (proceso, PRD, instructivo). Esta se ocupa del código: nombres en la base de datos, ramas, pull requests y secretos.
 
-Se trabaja paso a paso: Claude muestra lo que hizo y **espera confirmación** antes de seguir. Lenguaje claro, sin tecnicismos innecesarios. Claude hace solo lo que se le pide.
+Se trabaja paso a paso: El asistente muestra lo que hizo y **espera confirmación** antes de seguir. Lenguaje claro, sin tecnicismos innecesarios. El asistente hace solo lo que se le pide.
 
 ---
+
+## Antes de implementar
+
+Busca componentes, consultas, validadores y utilidades existentes por nombre y comportamiento. Reutiliza si el contrato coincide. Extrae lógica compartida cuando evita duplicación real sin acoplar módulos independientes. Para cargas consulta [archivos](guias/03-archivos.md).
+Para cambios funcionales, crea pruebas con el marco del proyecto cuando sea viable. Cubre un caso normal, un límite y el fallo corregido. Aísla integraciones con dobles o la base de pruebas. Ejecuta solo pruebas autorizadas y resume resultados o impedimentos. La ausencia de una suite no bloquea por sí sola un PR. El ensayo de migraciones en la base separada sí es necesario antes de producción.
 
 ## 1. Nombres en la base de datos
 
@@ -56,11 +65,15 @@ Los proyectos en Neon tienen ramas, como las de Git:
 
 ---
 
+## Revisión previa al envío
+
+Aplica [ramas y commits](guias/02-ramas-y-pull-requests.md). Revisa archivos nuevos, diferencias preparadas y commits salientes. Busca archivos de entorno, tokens, claves privadas, volcados y URLs firmadas también en documentación y paquetes. Usa el detector de secretos del proyecto si existe. No imprimas valores. Si detectas secretos, detén el envío, informa solo ruta y tipo, solicita retirada y rotación. No envíes cambios sin autorización.
+
 ## 3. Pull requests: solo Camilo aprueba
 
 1. Nadie escribe directo en `main`.
 2. Cada tema va en su propia rama corta: `feat/inicio-sesion`, `db/tabla-mensajes`, `fix/alerta`.
-3. Al terminar, se abre un **pull request** hacia `main` con la plantilla del repositorio.
+3. Al terminar, se prepara un **pull request** hacia `main` con la plantilla del repositorio.
 4. **Solo Camilo revisa, aprueba y une** el pull request. Nadie más lo une, aunque tenga permiso.
 5. Mientras se aprueba, el cambio **se ve en el localhost** de quien lo hizo. No hay que esperar la aprobación para probarlo.
 

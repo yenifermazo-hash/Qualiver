@@ -1,7 +1,7 @@
 # 03 — Preguntas de proceso (antes de construir)
 
-Antes de construir, Claude debe entender **cuál es el proceso** del cliente.
-Se pregunta de a **3 o 4 preguntas por vez**, no todas de golpe. Las respuestas se anotan en el `CLAUDE.md`, sección "Proceso del cliente".
+Antes de construir, el asistente debe entender **cuál es el proceso** del cliente.
+Se pregunta de a **3 o 4 preguntas por vez**, no todas de golpe. Las respuestas se anotan en el `CONTEXT.md`, sección "Proceso del cliente".
 
 Si una respuesta no está clara, se vuelve a preguntar. No se supone nada.
 
@@ -31,7 +31,7 @@ Si una respuesta no está clara, se vuelve a preguntar. No se supone nada.
 17. ¿Hay fecha de entrega?
 
 ## Al terminar
-Claude muestra un **resumen del proceso** en lenguaje sencillo:
+el asistente muestra un **resumen del proceso** en lenguaje sencillo:
 - Pasos del proceso en orden
 - Roles y qué hace cada uno
 - Base principal y tablas

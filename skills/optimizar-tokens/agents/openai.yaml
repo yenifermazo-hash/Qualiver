@@ -1,0 +1,4 @@
+interface:
+  display_name: "Optimizar tokens y contexto"
+  short_description: "Procesa archivos y guarda avances para otro chat"
+  default_prompt: "Usa $optimizar-tokens para seleccionar el contenido útil y guardar los avances del proyecto."

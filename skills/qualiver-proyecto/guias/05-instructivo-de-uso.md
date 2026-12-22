@@ -1,6 +1,6 @@
 # 05 — Instructivo de uso
 
-Al terminar el proyecto (o cuando lo pidan), Claude construye el instructivo para el usuario final.
+Al terminar el proyecto (o cuando lo pidan), el asistente construye el instructivo para el usuario final.
 Se entrega en **dos formatos**:
 
 1. **Markdown** dentro del proyecto: `docs/INSTRUCTIVO.md` (plantilla: `plantillas/INSTRUCTIVO.md`)
@@ -8,7 +8,7 @@ Se entrega en **dos formatos**:
 
 ## De dónde sale la información
 - `docs/PRD.md` → roles, funcionalidades, proceso
-- `CLAUDE.md` → proceso del cliente y decisiones
+- `CONTEXT.md` → proceso del cliente y decisiones
 - Lo que realmente se construyó (no lo que se pensó al principio)
 
 Si algo del PRD no se construyó, **no va** en el instructivo.
@@ -38,4 +38,4 @@ Si algo del PRD no se construyó, **no va** en el instructivo.
 - Guardar ambos en `docs/` con el nombre: `Instructivo_<NombreApp>_<AAAA-MM-DD>.docx` / `.pdf`
 
 ## Antes de entregar
-Claude muestra el instructivo y pregunta: *"¿Lo reviso con algún cambio o lo dejo así?"*
+el asistente muestra el instructivo y pregunta: *"¿Lo reviso con algún cambio o lo dejo así?"*

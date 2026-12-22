@@ -1,0 +1,171 @@
+{
+  "tipo": "Manual de usuario",
+  "aplicacion": "Qualiver",
+  "titulo": "AI-Context",
+  "subtitulo": "Cómo retomar un proyecto en otro chat",
+  "publico": "Equipo Qualiver",
+  "fecha": "22 de diciembre de 2026",
+  "paginas": [
+    [
+      [
+        "indice"
+      ],
+      [
+        "titulo",
+        "Para qué sirve AI-Context"
+      ],
+      [
+        "texto",
+        "AI-Context guarda las decisiones y los próximos pasos de cada proyecto en una carpeta local. Así puede cambiar de chat o de asistente sin volver a explicar todo el trabajo."
+      ],
+      [
+        "tarjetas",
+        [
+          [
+            "Objetivo",
+            "Retomar la tarea donde la dejó."
+          ],
+          [
+            "Requisito",
+            "Una carpeta privada por proyecto."
+          ],
+          [
+            "Resultado",
+            "Un resumen breve y verificable."
+          ]
+        ]
+      ],
+      [
+        "titulo",
+        "Qué guardar en cada archivo"
+      ],
+      [
+        "tabla",
+        [
+          [
+            "ARCHIVO",
+            "QUÉ CONTIENE"
+          ],
+          [
+            "CONTEXT.md",
+            "Objetivo, alcance, restricciones y decisiones vigentes."
+          ],
+          [
+            "_db.md",
+            "Referencia de las bases de pruebas y producción. Omita contraseñas y cadenas de conexión."
+          ],
+          [
+            "HISTORIAL.md",
+            "Decisiones importantes con su fecha y motivo."
+          ],
+          [
+            "RETOMAR.md",
+            "El último avance, lo que falta y la siguiente acción. Se crea al guardar el primer cierre."
+          ]
+        ]
+      ],
+      [
+        "nota",
+        "Antes de empezar",
+        "Use una carpeta distinta para cada proyecto. Si ya tiene una, indique su ubicación para evitar duplicados."
+      ]
+    ],
+    [
+      [
+        "titulo",
+        "Cómo guardar el avance"
+      ],
+      [
+        "texto",
+        "En este ejemplo, el equipo trabaja en un proyecto llamado Inventario. Sustituya ese nombre por el de su proyecto."
+      ],
+      [
+        "paso",
+        "Elija una ubicación privada",
+        "Indique al asistente dónde quiere guardar la información. Si puede acceder a su equipo, pídale que prepare la carpeta con la skill optimizar-tokens."
+      ],
+      [
+        "ejemplo",
+        "Crea Inventario dentro de AI-Context. Si ya existe, conserva los archivos actuales y dime qué información falta."
+      ],
+      [
+        "paso",
+        "Registre el objetivo del proyecto",
+        "Abra CONTEXT.md y compruebe que incluya el resultado esperado. Por ejemplo, identificar productos repetidos sin modificar el archivo original."
+      ],
+      [
+        "paso",
+        "Guarde las decisiones del día",
+        "Antes de cerrar, pida al asistente que actualice RETOMAR.md. Distinga los resultados comprobados de las tareas pendientes."
+      ],
+      [
+        "ejemplo",
+        "Guarda el avance de Inventario. Anota qué revisamos, qué decisiones tomamos y cuál es el siguiente paso. Conserva los pendientes anteriores."
+      ],
+      [
+        "paso",
+        "Verifique el resumen",
+        "Abra RETOMAR.md y revise la última decisión. Si el asistente no puede escribir en su equipo, copie el resumen que le entregue y guárdelo en la carpeta del proyecto."
+      ],
+      [
+        "consejo",
+        "Consejo",
+        "Una buena nota de cierre permite responder tres preguntas. ¿Qué quedó listo? ¿Qué falta comprobar? ¿Qué debo hacer primero al volver?"
+      ]
+    ],
+    [
+      [
+        "titulo",
+        "Cómo continuar en otro chat"
+      ],
+      [
+        "paso",
+        "Abra la nueva conversación",
+        "Active la skill si está disponible. Indique la ruta de Inventario o comparta únicamente el resumen revisado si el asistente no tiene acceso a la carpeta."
+      ],
+      [
+        "ejemplo",
+        "Retoma Inventario. Lee RETOMAR.md y las decisiones relevantes de CONTEXT.md. Antes de continuar, dime el objetivo y cuál es la próxima acción."
+      ],
+      [
+        "paso",
+        "Confirme que el asistente entendió",
+        "Compare la respuesta con su nota de cierre. Si coincide, continúe con la tarea. Conserve los adjuntos que todavía necesite antes de archivar el chat anterior."
+      ],
+      [
+        "titulo",
+        "Preguntas frecuentes"
+      ],
+      [
+        "tabla",
+        [
+          [
+            "PREGUNTA",
+            "RESPUESTA"
+          ],
+          [
+            "¿Debo borrar el chat anterior?",
+            "No. Puede conservarlo o archivarlo cuando compruebe que recuperó la información."
+          ],
+          [
+            "¿Cuándo conviene cambiar de chat?",
+            "Si el asistente confunde decisiones o mezcla tareas, guarde el avance y abra otra conversación."
+          ],
+          [
+            "¿Y si la IA no lee mi carpeta?",
+            "Pegue el resumen revisado y adjunte solo los archivos necesarios para el siguiente paso."
+          ],
+          [
+            "¿Qué reviso los viernes?",
+            "Consolide las decisiones duraderas en CONTEXT.md y deje los pendientes de la próxima sesión en RETOMAR.md."
+          ]
+        ]
+      ],
+      [
+        "nota",
+        "Privacidad",
+        "Antes de compartir una nota, retire credenciales y datos de otros clientes. La carpeta local no se sincroniza automáticamente entre asistentes."
+      ]
+    ]
+  ]
+}

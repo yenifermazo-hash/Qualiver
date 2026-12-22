@@ -22,10 +22,10 @@ Se arma con `plantillas/PRD.md` y se guarda en el proyecto como `docs/PRD.md`.
 - [ ] Excepciones (devoluciones, cancelaciones, errores)
 
 ### Datos
-- [ ] **Base de datos principal** (tipo, nombre, ID/URL) — igual a la del `CLAUDE.md`
+- [ ] **Base de datos principal** (tipo, nombre, ID/URL) — igual a la del `CONTEXT.md`
 - [ ] Tablas con sus columnas principales y para qué sirven
 - [ ] Relaciones entre tablas
-- [ ] Tablas prohibidas (dev/pruebas/copias) o "ninguna"
+- [ ] Entornos autorizados y tablas prohibidas o "ninguna"
 
 ### Funcionalidades
 - [ ] Lista de funcionalidades, cada una con:
@@ -44,7 +44,7 @@ Se arma con `plantillas/PRD.md` y se guarda en el proyecto como `docs/PRD.md`.
 - [ ] Preguntas pendientes (deben quedar en cero para empezar)
 - [ ] Aprobado por: ______ Fecha: ______
 
-## Cómo lo revisa Claude
+## Cómo lo revisa el asistente
 1. Llena el PRD con lo que salió de las preguntas de proceso.
 2. Recorre el checklist y marca qué falta.
 3. Pregunta **solo** lo que falta.

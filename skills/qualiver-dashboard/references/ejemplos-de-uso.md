@@ -2,11 +2,11 @@
 
 ## Crear un tablero
 
-> "Usa la skill de Looker Studio de Qualiver. Necesito un tablero gerencial para [cliente] con ventas por comercial y cliente. Los datos están en este Google Sheets: [enlace]."
+> "Usa la skill de Looker Studio de Qualiver. Necesito un tablero gerencial para Empresa de prueba con ventas por comercial y cliente. Los datos están en este Google Sheets: [enlace]."
 
-> "Quiero armar un tablero diario para [cliente] que se envíe cada mañana con los eventos del día por canal y por comercial."
+> "Quiero armar un tablero diario para Empresa de prueba que se envíe cada mañana con los eventos del día por canal y por comercial."
 
-> "Necesito un tablero de producción para la TV de la planta de [cliente]: trabajos pendientes, en proceso, máquinas y unidades."
+> "Necesito un tablero de producción para la TV de la planta de Empresa de prueba: trabajos pendientes, en proceso, máquinas y unidades."
 
 Qué debe pasar: la Skill confirma cliente, objetivo y tipo; pide las fuentes; hace el inventario de hojas y columnas reales; revisa el calendario y las metas; presenta la ficha del tablero y espera aprobación antes de construir.
 

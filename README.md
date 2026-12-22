@@ -1,112 +1,32 @@
-# qualiver-claude-code
+# Skills de Qualiver
 
-Forma de trabajo del equipo Qualiver con **Claude Code**, empaquetada como una skill.
+Elige solo la skill que necesites. Cada carpeta de skills contiene su propio SKILL.md y sus recursos. El equipo puede usar distintas IA y conservar el mismo método.
 
-Sirve para que todos los proyectos (tipo el portal de la Fundación) se armen igual:
-1. Preguntar primero cuál es el proceso del cliente.
-2. Trabajar **SIEMPRE en la base de datos principal** — nunca en tablas de development, pruebas o copias.
-3. Tener un **PRD completo** antes de construir.
-4. Construir el **instructivo de uso** al final (Markdown + Word/PDF Qualiver).
-5. Mantener el **CLAUDE.md** al día y cuidar el contexto.
+| Skill | Cuándo usarla |
+|---|---|
+| [Proyecto](skills/qualiver-proyecto/SKILL.md) | Entender el proceso, aprobar requisitos y preparar el manual. |
+| [CodeAI](skills/codeai-qualiver/SKILL.md) | Revisar código, crear pruebas, preparar ramas y optimizar cargas. |
+| [Dashboard](skills/qualiver-dashboard/SKILL.md) | Construir o auditar tableros en Data Studio, Power BI u otras herramientas. |
+| [Manual de usuario](skills/qualiver-manual-usuario/SKILL.md) | Preparar manuales e instructivos con el diseño de Qualiver. |
+| [Documento de ajustes](skills/qualiver-documento-ajustes/SKILL.md) | Preparar el PDF del cliente con la plantilla corporativa. |
+| [Optimizar tokens](skills/optimizar-tokens/SKILL.md) | Extraer archivos, guardar avances o cambiar de chat. |
 
----
+## Instalación
 
-## Qué hay en este repositorio
+Copia la carpeta elegida en .agents/skills/ del proyecto para Codex o Antigravity, o en .claude/skills/ para Claude Code. Si ya instalaste codeAI_qualiver o qualiver-looker-studio, conserva tus personalizaciones y evita duplicados al pasarte a codeai-qualiver o qualiver-dashboard. Si la plataforma admite ZIP, comprime una sola carpeta con SKILL.md dentro. El ZIP de ajustes de la raíz se conserva para distribución.
 
-```
-qualiver-claude-code/
-├── README.md                                ← este archivo
-└── skills/
-    └── qualiver-proyecto/
-        ├── SKILL.md                         ← el flujo que sigue Claude
-        ├── guias/
-        │   ├── 01-como-funciona-claude-code.md
-        │   ├── 02-regla-base-principal.md
-        │   ├── 03-preguntas-de-proceso.md
-        │   ├── 04-prd-completo.md
-        │   ├── 05-instructivo-de-uso.md
-        │   └── 06-claude-md-y-contexto.md
-        └── plantillas/
-            ├── CLAUDE.md
-            ├── PRD.md
-            └── INSTRUCTIVO.md
-```
+En un chat sin instalación pega las instrucciones relevantes o el [prompt universal](skills/optimizar-tokens/PROMPT-UNIVERSAL.md). Adjunta solo las referencias necesarias. Los scripts requieren acceso al equipo y sus dependencias. No hay sincronización automática entre asistentes.
 
----
+## Identidad y ejemplos
 
-## Cómo instalarla (una sola vez por computador)
+La identidad del material compartido es Qualiver. Usa «Empresa de prueba», «Inventario» y datos ficticios en ejemplos, pruebas y plantillas. Conserva los datos reales de cada proyecto fuera del repositorio. Comprueba la autoría con git var GIT_AUTHOR_IDENT y git var GIT_COMMITTER_IDENT antes de crear un commit. Revisa también las coautorías del mensaje.
 
-**1. Clonar el repositorio**
-```bash
-git clone https://github.com/yenifermazo-hash/CLAUDE-CODE.git
-```
+## Reglas compartidas
 
-**2. Copiar la skill a tu carpeta de Claude** (queda disponible en todos tus proyectos)
+- Producción y pruebas usan bases distintas, permisos y conexiones separados. En pruebas usa datos ficticios. Verifica el destino antes de escribir. El repositorio documenta la regla y no provisiona infraestructura.
+- Camilo conserva la aprobación y fusión de los PR. Las pruebas automatizadas se generan cuando son útiles. Registra lo probado y lo que quedó pendiente.
+- Usa [AI-Context](skills/optimizar-tokens/references/carpeta.md) fuera del repositorio. Al cierre pide «guarda el avance y dame el mensaje para la próxima sesión». Con medición real sugiere compactar al 50 % y cambiar de chat al 80 %. Los avisos dependen de una sesión activa.
 
-Mac / Linux:
-```bash
-mkdir -p ~/.claude/skills
-cp -r CLAUDE-CODE/skills/qualiver-proyecto ~/.claude/skills/
-```
+## Comprobación local
 
-Windows (PowerShell):
-```powershell
-New-Item -ItemType Directory -Force -Path "$HOME\.claude\skills"
-Copy-Item -Recurse -Force "CLAUDE-CODE\skills\qualiver-proyecto" "$HOME\.claude\skills\"
-```
-
-**3. Comprobar**
-Abrir Claude Code en cualquier carpeta (`claude`) y escribir:
-```
-¿Tienes disponible la skill qualiver-proyecto?
-```
-
-## Cómo actualizarla cuando alguien la mejore
-
-Mac / Linux:
-```bash
-cd CLAUDE-CODE
-git pull
-cp -r skills/qualiver-proyecto ~/.claude/skills/
-```
-
-Windows (PowerShell):
-```powershell
-cd CLAUDE-CODE
-git pull
-Copy-Item -Recurse -Force "skills\qualiver-proyecto" "$HOME\.claude\skills\"
-```
-
----
-
-## Cómo usarla
-
-**Proyecto nuevo** — abrir Claude Code en la carpeta del proyecto y escribir:
-```
-Arranquemos este proyecto con la skill qualiver-proyecto.
-```
-
-**Proyecto existente:**
-```
-Lee el CLAUDE.md y dime en qué quedamos.
-```
-
-**Cuando la conversación va larga:**
-```
-Revisa el /context y actualiza el CLAUDE.md si toca.
-```
-
-**Al terminar:**
-```
-Construye el instructivo de uso con la skill qualiver-proyecto.
-```
-
----
-
-## La regla que no se negocia
-
-> En Qualiver trabajamos **siempre en la base de datos / tabla principal**.
-> Nunca en development, pruebas ni copias. Así los cambios se reflejan donde se necesitan.
-
-## Cómo proponer mejoras
-Si encuentras algo que falta o que se puede mejorar, edita los archivos, haz commit y avisa al equipo para que hagan `git pull`.
+Desde la raíz ejecuta python -m unittest discover -s tests con Python 3.10 o posterior. Las pruebas de archivos usan Pillow, pypdf y reportlab. Para la utilidad web usa node --test tests/imagen.test.mjs con Node 22 o posterior. Las pruebas usan archivos sintéticos. Automatización y calidad quedan para una segunda fase.

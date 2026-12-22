@@ -1,56 +1,16 @@
-# 02 — Regla de oro: SIEMPRE la base de datos principal
+# Fuente oficial y entorno de trabajo
+La base principal identifica los datos oficiales del cliente. Registra su referencia, responsable, finalidad y tablas. Evita credenciales o enlaces firmados. Identifica por separado desarrollo, pruebas, staging y producción. Confirma el destino antes de cada cambio. Si hay dudas, suspende la escritura y pide aclaración.
+**Estándar de entornos.** Producción conserva los datos oficiales. Las pruebas y migraciones de ensayo se realizan en una base independiente de producción, con conexión, credenciales y permisos separados y solo datos sintéticos. Una tabla de prueba en producción no cumple el estándar. Para hojas de cálculo usa otro archivo y una conexión de prueba. Comprueba el identificador real de destino y los permisos antes de escribir. Si faltan o coinciden, detén la escritura y solicita el entorno correcto. Desarrollo puede tener una tercera base. No copies datos reales para crearla.
 
-## Por qué existe esta regla
-Ya nos pasó: se trabajó sobre una base de datos que no era la principal y los cambios **no se reflejaron** donde se necesitaban. Se perdió tiempo y hubo que rehacer.
+ En Neon valida la migración en staging y prepara respaldo y reversión antes de cambios destructivos. Si no hay entorno de pruebas, prepara un ensayo aislado y solicita el entorno adecuado. Nunca improvises pruebas en producción. Solo el responsable autorizado promueve un cambio aprobado con evidencia, respaldo cuando aplique y plan de reversión. Para Neon respeta la aprobación de Camilo definida en codeai-qualiver.
 
-Separar desarrollo y producción es una buena práctica en otros lugares, **pero en Qualiver no la usamos en estos proyectos**. Aquí se trabaja **siempre en la principal**. Sin excepciones.
+## Cómo evitar cambios en una copia equivocada
 
-## La regla
-- ✅ Todo cambio (datos, columnas, tablas, funciones, vistas, políticas) se hace en la base **principal** del proyecto.
-- ❌ Nunca se trabaja en tablas o bases de desarrollo, pruebas o copias.
+Antes de una escritura, contrasta la tarea con el entorno y los identificadores registrados en _db.md o CONTEXT.md. Revisa también la conexión que usa la aplicación. No imprimas secretos.
 
-## Nombres sospechosos (si aparecen, NO se usan y se avisa)
-`dev`, `development`, `desarrollo`, `test`, `testing`, `prueba`, `pruebas`, `staging`, `stage`, `sandbox`, `copia`, `copy`, `backup`, `bk`, `old`, `viejo`, `temp`, `tmp`, `demo`, `v2` (si no es la principal)
+- En Supabase compara el identificador del proyecto, esquema y tabla. En Neon compara el proyecto, la rama, la base y el destino de la conexión.
+- En Google Sheets compara el ID del archivo y la pestaña exacta con la fuente conectada a la aplicación o tablero. Dos archivos del mismo nombre pueden tener ID distintos.
+- Revisa marcadores completos separados por guiones, guiones bajos o espacios, sin distinguir mayúsculas. Desarrollo y pruebas pueden aparecer como dev, development, desarrollo, test, testing, prueba, pruebas, staging, stage, demo o sandbox. Las copias suelen incluir copy, copia, old, viejo, backup, bk, tmp o temp. Comprueba versiones como v2 cuando existan varias.
+- Los sufijos _d, _t y _all son ambiguos. Solo tienen significado de entorno si el proyecto lo documenta. La ausencia de sufijos tampoco acredita producción.
 
-Si el nombre de la tabla/base tiene cualquiera de estas palabras → Claude **para** y pregunta:
-> "Encontré `<nombre>`, que parece de pruebas/copia. La base principal registrada es `<principal>`. ¿Sigo en la principal?"
-
-## Qué debe quedar escrito en el CLAUDE.md
-```markdown
-## Base de datos principal  ⚠️ OBLIGATORIO
-- Tipo: Supabase / Google Sheets / Otra: ______
-- Nombre: ______
-- ID / URL / Project ref: ______
-- Tablas principales:
-  - `tabla_1` → para qué sirve
-  - `tabla_2` → para qué sirve
-- Tablas/bases PROHIBIDAS (no tocar): ______ (o "ninguna conocida")
-- Confirmado por: ______  Fecha: ______
-```
-
-## Cómo se verifica según el tipo de base
-
-### Supabase
-- Confirmar el **Project ref / URL** (ej. `https://xxxxx.supabase.co`) contra el `CLAUDE.md`.
-- Revisar que las variables de conexión del proyecto (`.env`) apunten a ese mismo proyecto.
-- Si hay más de un proyecto de Supabase conectado → preguntar cuál es el principal antes de cualquier cosa.
-
-### Google Sheets
-- Confirmar el **ID del archivo** (lo que va entre `/d/` y `/edit` en el enlace) contra el `CLAUDE.md`.
-- Confirmar el **nombre exacto de la hoja (pestaña)**.
-- Si existe una "copia de…" del mismo archivo → no se usa.
-- Si la app (AppSheet, N8N, Looker) lee de ese Sheet, confirmar que apunta al mismo ID.
-
-### Otra
-- Anotar en el `CLAUDE.md` cómo identificar la principal (nombre, URL, ID) y verificar contra eso.
-
-## Antes de CADA cambio a datos o estructura
-Claude dice, en una línea:
-> "Voy a `<acción>` en `<tabla>` de `<base principal>`. ¿Confirmas?"
-
-Y espera el sí.
-
-## Si algo no cuadra
-- La base que está usando no coincide con la del `CLAUDE.md` → **parar y avisar**.
-- No hay base registrada en el `CLAUDE.md` → **parar y preguntar**.
-- Nunca "suponer" cuál es la principal.
+Ejemplo. Si clientes_test está registrada en la base aislada de pruebas y coincide su identificador, puede usarse para el ensayo autorizado. Si el cambio se pide para producción y la conexión apunta a clientes_copy, detén la escritura, informa de la diferencia y pide el destino correcto. No renombres, borres ni redirijas objetos por tu cuenta.

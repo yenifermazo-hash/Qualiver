@@ -22,7 +22,7 @@
 **Excepciones:** <devoluciones, cancelaciones, errores y qué pasa en cada caso>
 
 ## 4. Datos
-**Base de datos principal:** <tipo> — <nombre> — <ID/URL>  *(debe coincidir con el CLAUDE.md)*
+**Base de datos principal:** <tipo> — <nombre> — <ID/URL>  *(debe coincidir con el CONTEXT.md)*
 **Tablas prohibidas:** <___ o "ninguna">
 
 | Tabla | Para qué sirve | Columnas principales | Se relaciona con |
@@ -48,3 +48,9 @@
 
 ## 9. Preguntas pendientes
 - <deben quedar en cero antes de construir>
+
+
+## Verificación de entornos y aceptación
+- Referencias distintas para pruebas y producción, sin secretos
+- Responsable de promoción y plan de reversión
+- Para cada requisito, entrada de ejemplo, resultado esperado y criterio medible

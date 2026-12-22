@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Documento de ajustes Qualiver</title>
+<!-- =========================================================
+     PLANTILLA OFICIAL QUALIVER · DOCUMENTO DE AJUSTES
+     NO MODIFICAR LA PARTE <style>. Solo se cambia el contenido.
+     Todo lo que está entre {{ }} se reemplaza.
+     Los bloques marcados REPETIR se duplican; los marcados OPCIONAL se borran si no aplican.
+     ========================================================= -->
+<style>
+  @page { size: Letter; margin: 16mm 15mm 16mm 15mm; }
+  :root {
+    --naranja: #f08a00;
+    --naranja-oscuro: #c2570c;
+    --naranja-suave: #fff6ea;
+    --rojo: #dc2626;
+    --rojo-suave: #fef2f2;
+    --texto: #1f2328;
+    --gris: #6b7280;
+    --borde: #e5e7eb;
+    --fondo-tabla: #f6f7f9;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: var(--texto);
+    font-size: 10.5pt;
+    line-height: 1.5;
+    margin: 0;
+    background: #fff;
+  }
+  h1 {
+    font-size: 19pt; font-weight: 700; margin: 0 0 14px;
+    padding-bottom: 8px; border-bottom: 3px solid var(--naranja);
+  }
+  h2 { font-size: 14pt; font-weight: 700; margin: 22px 0 10px; }
+  h3 { font-size: 11.5pt; font-weight: 700; margin: 16px 0 8px; }
+  p { margin: 0 0 6px; }
+  ul, ol { margin: 4px 0 10px; padding-left: 22px; }
+  li { margin-bottom: 4px; }
+  b, strong { font-weight: 700; }
+  a { color: inherit; text-decoration: none; font-weight: 700; }
+
+  .entrada {
+    background: var(--naranja-suave);
+    border-left: 4px solid var(--naranja);
+    border-radius: 4px;
+    padding: 12px 16px;
+    font-size: 9.5pt;
+    margin-bottom: 18px;
+  }
+  .entrada p { margin: 0 0 5px; }
+  .entrada p:last-child { margin: 0; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 8.8pt; margin: 6px 0 14px; }
+  th, td { border: 1px solid var(--borde); padding: 7px 9px; vertical-align: top; text-align: left; }
+  th { background: var(--fondo-tabla); font-weight: 700; }
+  tr { page-break-inside: avoid; }
+  td.num, th.num { width: 26px; text-align: center; }
+
+  .seccion { margin-top: 22px; }
+  .seccion-titulo {
+    display: flex; align-items: center; gap: 9px;
+    font-size: 12.5pt; font-weight: 700; margin: 0 0 4px;
+    page-break-after: avoid;
+  }
+  .circulo {
+    flex: none; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--naranja); color: #fff;
+    font-size: 9.5pt; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .donde { font-size: 8.8pt; color: var(--gris); margin: 0 0 8px; }
+  .ruta { color: var(--naranja-oscuro); font-weight: 700; }
+
+  figure { margin: 10px 0 14px; page-break-inside: avoid; }
+  figure img {
+    display: block; max-width: 100%; max-height: 360px;
+    border: 1px solid var(--borde); border-radius: 6px;
+  }
+  figure.pequena img { max-width: 60%; }
+  figcaption { font-size: 7.8pt; color: var(--gris); margin-top: 5px; }
+  /* Solo para la plantilla vacía: se reemplaza por <img> en el documento real */
+  .captura-vacia {
+    height: 150px; border: 2px dashed var(--borde); border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gris); font-size: 9pt;
+  }
+
+  .aviso {
+    background: var(--rojo-suave);
+    border-left: 4px solid var(--rojo);
+    border-radius: 4px;
+    padding: 10px 16px; margin: 10px 0 14px;
+    page-break-inside: avoid;
+  }
+  .aviso p { margin: 0; }
+
+  .ejemplo { margin: 6px 0 10px; }
+
+  .guia { page-break-before: always; }
+  .guia h2 { margin-top: 0; }
+
+  .pie {
+    margin-top: 28px; padding-top: 8px; border-top: 1px solid var(--borde);
+    font-size: 7.8pt; color: var(--gris); text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TÍTULO ============ -->
+<h1>Ajustes a {{nombre de la aplicación}} · {{fechas}}</h1>
+
+<!-- ============ RECUADRO DE ENTRADA ============ -->
+<div class="entrada">
+  <p><b>Dónde revisarlos:</b> {{enlace o lugar donde se revisan, y con qué usuario}}</p>
+  <!-- OPCIONAL --><p>{{qué debe hacer antes de ver los cambios}}</p>
+  <p>{{de qué partes se compone este documento}}</p>
+  <!-- OPCIONAL --><p>{{en qué parte de la aplicación está casi todo}}</p>
+</div>
+
+<!-- ============ RESUMEN ============ -->
+<h2>Lo nuevo del {{fechas}}</h2>
+<h3>Resumen</h3>
+<table>
+  <thead>
+    <tr><th class="num">#</th><th>Qué hay de nuevo</th><th>Dónde</th></tr>
+  </thead>
+  <tbody>
+    <!-- REPETIR: una fila por cambio -->
+    <tr><td class="num">1</td><td>{{resumen del cambio 1}}</td><td>{{ruta del cambio 1}}</td></tr>
+    <tr><td class="num">2</td><td>{{resumen del cambio 2}}</td><td>{{ruta del cambio 2}}</td></tr>
+    <tr><td class="num">3</td><td>{{resumen del cambio 3}}</td><td>{{ruta del cambio 3}}</td></tr>
+    <!-- OPCIONAL: última fila si se quitó algo -->
+    <tr><td class="num">4</td><td>Lo que se quitó</td><td>Ver la sección 4</td></tr>
+  </tbody>
+</table>
+
+<!-- ============ SECCIONES NUMERADAS ============ -->
+<!-- REPETIR: una sección por cambio, con el mismo número de la tabla -->
+<div class="seccion">
+  <div class="seccion-titulo"><span class="circulo">1</span>{{título del cambio 1}}</div>
+  <p class="donde">Dónde: <span class="ruta">{{Menú → Sección → Opción}}</span></p>
+  <ul>
+    <li>{{qué es y para qué sirve}}</li>
+    <li>{{cómo se usa}}</li>
+    <li>{{quién lo ve}}</li>
+  </ul>
+  <!-- OPCIONAL: captura. En el documento real se cambia el div por:
+       <img src="imagenes/01-nombre.png" alt="">   (class="pequena" en <figure> si la imagen es angosta) -->
+  <figure>
+    <div class="captura-vacia">{{captura de pantalla}}</div>
+    <figcaption>{{pie de foto: qué se ve en la imagen}}</figcaption>
+  </figure>
+</div>
+
+<div class="seccion">
+  <div class="seccion-titulo"><span class="circulo">2</span>{{título del cambio 2}}</div>
+  <p class="donde">Dónde: <span class="ruta">{{Menú → Sección → Opción}}</span></p>
+  <ul>
+    <li>{{detalle}}</li>
+    <li>{{detalle}}</li>
+  </ul>
+  <!-- OPCIONAL: tabla cuando hay varias opciones o tipos que explicar -->
+  <table>
+    <thead><tr><th>{{columna}}</th><th>{{columna}}</th><th>{{columna}}</th></tr></thead>
+    <tbody>
+      <tr><td>{{valor}}</td><td>{{valor}}</td><td>{{valor}}</td></tr>
+      <tr><td>{{valor}}</td><td>{{valor}}</td><td>{{valor}}</td></tr>
+    </tbody>
+  </table>
+  <!-- OPCIONAL: ejemplo -->
+  <p class="ejemplo"><b>Ejemplo —</b> {{ejemplo de uso}}</p>
+</div>
+
+<div class="seccion">
+  <div class="seccion-titulo"><span class="circulo">3</span>{{título del cambio 3}}</div>
+  <p class="donde">Dónde: <span class="ruta">{{Menú → Sección → Opción}}</span></p>
+  <ul>
+    <li>{{detalle}}</li>
+    <li>{{detalle}}</li>
+  </ul>
+  <figure>
+    <div class="captura-vacia">{{captura de pantalla}}</div>
+    <figcaption>{{pie de foto}}</figcaption>
+  </figure>
+</div>
+<!-- FIN REPETIR -->
+
+<!-- ============ LO QUE SE QUITÓ (OPCIONAL) ============ -->
+<div class="seccion">
+  <div class="seccion-titulo"><span class="circulo">4</span>Lo que se quitó</div>
+  <ul>
+    <li><b>{{qué se quitó}}.</b> {{qué lo reemplaza}}</li>
+    <li>{{qué pasa con lo que ya estaba guardado}}</li>
+  </ul>
+  <!-- OPCIONAL: aviso en rojo para lo más importante -->
+  <div class="aviso"><p><b>{{aviso importante}}</b> {{explicación del aviso}}</p></div>
+</div>
+
+<!-- ============ OTROS AJUSTES (OPCIONAL) ============ -->
+<h3>Otros ajustes</h3>
+<ul>
+  <li><b>{{ajuste}}:</b> {{detalle}}</li>
+  <li><b>{{ajuste}}:</b> {{detalle}}</li>
+</ul>
+
+<!-- ============ GUÍA PASO A PASO (OPCIONAL) ============ -->
+<div class="guia">
+  <h2>Guía paso a paso: {{tema de la guía}}</h2>
+  <p>{{introducción corta: dónde se hace y qué se logra}}</p>
+
+  <!-- REPETIR: A, B, C… -->
+  <div class="seccion">
+    <div class="seccion-titulo"><span class="circulo">A</span>{{título del paso}}</div>
+    <ol>
+      <li>{{instrucción}}</li>
+      <li>{{instrucción}}</li>
+      <li>{{instrucción}}</li>
+    </ol>
+  </div>
+  <div class="seccion">
+    <div class="seccion-titulo"><span class="circulo">B</span>{{título del paso}}</div>
+    <ol>
+      <li>{{instrucción}}</li>
+      <li>{{instrucción}}</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ============ PIE ============ -->
+<p class="pie">{{nombre de la aplicación}} · {{cliente}} · Ajustes del {{fechas}}.</p>
+
+</body>
+</html>
